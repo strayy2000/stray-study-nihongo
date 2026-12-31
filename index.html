@@ -1,89 +1,23 @@
 <!doctype html>
-<html lang="id">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#28b5ec">
-  <title>KOTOBA &amp; BUNPOU JLPT</title>
-  <style>
-    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #eaf7fc; }
-    #siteFrame { display: block; width: 100%; height: 100%; height: 100dvh; border: 0; background: #eaf7fc; }
-  </style>
-</head>
-<body>
-  <iframe id="siteFrame" title="KOTOBA &amp; BUNPOU JLPT" allow="clipboard-read; clipboard-write"></iframe>
-  <script>
-    const PAGE_FILES = {
-      'kotoba-n4': 'pages/kotoba-n4.html',
-      'kotoba-n3': 'pages/kotoba-n3.html',
-      'kotoba-n2': 'pages/kotoba-n2.html',
-      'bunpou-n4': 'pages/bunpou-n4.html',
-      'bunpou-n3': 'pages/bunpou-n3.html',
-      'bunpou-n2': 'pages/bunpou-n2.html'
-    };
-
-    let activeMode = 'kotoba';
-    let activeKotobaLevel = 'n3';
-    let activeBunpouLevel = 'n3';
-    var activeN4Mode = (function () {
-      try { return localStorage.getItem('kotobaN4Mode') === 'egg' ? 'egg' : 'minna'; }
-      catch (e) { return 'minna'; }
-    })();
-    var skipNextMenuOpen = false;
-
-    function loadPage(key, titleText) {
-      const base = PAGE_FILES[key];
-      if (!base) return;
-      const url = key === 'kotoba-n4'
-        ? base + '?mode=' + encodeURIComponent(activeN4Mode)
-        : base;
-      const frame = document.getElementById('siteFrame');
-      frame.src = url;
-      frame.title = titleText;
-      document.title = titleText;
-    }
-
-    function renderActive() {
-      if (activeMode === 'kotoba') {
-        const l = activeKotobaLevel;
-        loadPage('kotoba-' + l, 'KOTOBA ' + l.toUpperCase());
-      } else {
-        const l = activeBunpouLevel;
-        loadPage('bunpou-' + l, 'BUNPOU ' + l.toUpperCase());
-      }
-    }
-
-    function switchMode(mode) {
-      if (mode !== 'kotoba' && mode !== 'bunpou') return;
-      if (mode === activeMode) return;
-      activeMode = mode;
-      renderActive();
-    }
-
-    function switchLevel(level) {
-      if (activeMode === 'kotoba') {
-        if (level !== 'n3' && level !== 'n2' && level !== 'n4') return;
-        if (level === activeKotobaLevel) return;
-        activeKotobaLevel = level;
-        renderActive();
-      } else {
-        if (level !== 'n4' && level !== 'n3' && level !== 'n2') return;
-        if (level === activeBunpouLevel) return;
-        activeBunpouLevel = level;
-        renderActive();
-      }
-    }
-
-    function switchN4Mode(mode) {
-      if (mode !== 'minna' && mode !== 'egg') return;
-      if (mode === activeN4Mode) return;
-      activeN4Mode = mode;
-      try { localStorage.setItem('kotobaN4Mode', mode); } catch (e) {}
-      skipNextMenuOpen = true;
-      renderActive();
-    }
-
-    renderActive();
-  </script>
-</body>
+<html lang="id" data-theme="blue">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f6f9" />
+    <meta
+      name="description"
+      content="Stray Study Nihongo — Belajar Kotoba, Bunpou, Flashcard SRS, Simulasi JLPT N4–N2, dan Target Harian."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%2338bdf8' font-family='sans-serif' font-size='32' font-weight='800'%3E%E6%97%A5%3C/text%3E%3C/svg%3E"
+    />
+    <title>Stray Study Nihongo — Kotoba &amp; Bunpou JLPT</title>
+    <script type="module" crossorigin src="./assets/index-Bf4RYKof.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-o3QGhkqF.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>

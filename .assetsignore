@@ -1,3 +1,7 @@
 wrangler.jsonc
 .assetsignore
+.gitignore
+.nojekyll
 README.md
+web-app
+pages
