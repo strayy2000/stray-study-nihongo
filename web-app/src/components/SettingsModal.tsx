@@ -679,7 +679,7 @@ export function SettingsModal({
             className="w-full py-2.5 rounded-xl text-xs font-bold bg-navy text-navy-text flex items-center justify-center gap-1.5 hover:opacity-95 transition"
           >
             <Download className="w-4 h-4" />
-            <span>Download APK Android (v1.0.10)</span>
+            <span>Download APK Android (Terbaru)</span>
           </a>
         </section>
       </div>

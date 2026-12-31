@@ -3,8 +3,10 @@ import {
   ArrowRight,
   Check,
   ChevronRight,
+  Download,
   Layers,
   Lock,
+  Smartphone,
   Trophy,
 } from 'lucide-react';
 import type {
@@ -51,6 +53,8 @@ interface HomeViewProps {
 
 const RING_RADIUS = 32;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+const APK_DOWNLOAD_URL =
+  'https://github.com/strayy2000/stray-study-nihongo-apk/releases/latest/download/StrayStudyNihongo.apk';
 
 export function HomeView({
   mode,
@@ -432,6 +436,41 @@ export function HomeView({
         </div>
       </div>
       </div>
+      </div>
+
+      {/* 4.5. Aplikasi Android (APK) Card */}
+      <div className="ocean-card px-3.5 py-3 md:px-4 md:py-3.5 flex items-center justify-between gap-2.5 md:gap-3.5">
+        <div className="flex items-center gap-2.5 md:gap-3 min-w-0 flex-1">
+          <span className="w-9 h-9 md:w-10 md:h-10 rounded-[13px] md:rounded-2xl bg-primary-soft text-accent flex items-center justify-center shrink-0">
+            <Smartphone className="w-[18px] h-[18px] md:w-5 md:h-5" strokeWidth={2} />
+          </span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="text-[12.5px] md:text-[13px] font-bold text-ink leading-tight">
+                Aplikasi Android
+              </span>
+              <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-subtle text-[10px] font-bold text-muted leading-tight">
+                APK Terbaru
+              </span>
+            </div>
+            <p className="text-[10.5px] md:text-[11.5px] text-muted mt-0.5 leading-snug truncate">
+              <span className="md:hidden">Notifikasi harian · progres sinkron</span>
+              <span className="hidden md:inline">
+                Belajar lebih praktis di HP dengan pengingat harian · progres tetap sinkron
+              </span>
+            </p>
+          </div>
+        </div>
+        <a
+          href={APK_DOWNLOAD_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-3.5 py-2 md:px-4 md:py-2.5 rounded-full bg-navy text-navy-text text-[11.5px] md:text-xs font-bold inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap active:scale-95 hover:opacity-95 transition"
+        >
+          <Download className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} />
+          <span className="sm:hidden">Unduh</span>
+          <span className="hidden sm:inline">Download APK</span>
+        </a>
       </div>
 
       {/* 5. Materi Section */}
